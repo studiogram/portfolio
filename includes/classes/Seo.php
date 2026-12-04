@@ -16,6 +16,21 @@ class Seo
     public function __construct()
     {
         add_action('template_redirect', [$this, 'serve_llms_txt']);
+        add_filter('wpseo_opengraph_image', [$this, 'force_jpg_social_image']);
+        add_filter('wpseo_twitter_image', [$this, 'force_jpg_social_image']);
+    }
+
+    public function force_jpg_social_image($url)
+    {
+        if (!is_string($url) || !preg_match('#\.(avif|webp)$#i', $url)) {
+            return $url;
+        }
+
+        $jpg = preg_replace('#\.(avif|webp)$#i', '.jpg', $url);
+        $uploads = wp_get_upload_dir();
+        $path = str_replace($uploads['baseurl'], $uploads['basedir'], $jpg);
+
+        return file_exists($path) ? $jpg : $url;
     }
 
     public function serve_llms_txt(): void
