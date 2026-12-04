@@ -18,6 +18,12 @@ class Seo
         add_action('template_redirect', [$this, 'serve_llms_txt']);
         add_filter('wpseo_opengraph_image', [$this, 'force_jpg_social_image']);
         add_filter('wpseo_twitter_image', [$this, 'force_jpg_social_image']);
+        add_filter('wpseo_opengraph_type', [$this, 'force_website_type']);
+    }
+
+    public function force_website_type($type)
+    {
+        return (is_front_page() || is_page()) ? 'website' : $type;
     }
 
     public function force_jpg_social_image($url)
