@@ -91,6 +91,19 @@
                     "default_value": "Technologies"
                 },
                 {
+                    "key": "field_6b0mhrole0",
+                    "label": "Rôle",
+                    "name": "role",
+                    "type": "text",
+                    "required": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Rôle"
+                },
+                {
                     "key": "field_6b0mhcollab",
                     "label": "Collaboration",
                     "name": "collaboration",
@@ -258,5 +271,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1795447084
+    "modified": 1796382458
 }

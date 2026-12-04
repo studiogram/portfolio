@@ -194,6 +194,27 @@
             "append": ""
         },
         {
+            "key": "field_6b0phrole00",
+            "label": "Rôle",
+            "name": "role",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6b0phinter0",
             "label": "Collaboration",
             "name": "intervention",
@@ -234,5 +255,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1794580729
+    "modified": 1796382458
 }
