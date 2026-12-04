@@ -3,7 +3,8 @@
 [data-block-type="header-post"] {
     .listing__body,
     .listing__body p {
-        font-size: 0.75rem;
+        font-size: 0.75rem !important;
+        line-height: calc(1 / 0.75) !important;
     }
 }
 
