@@ -1,0 +1,7 @@
+<section {{ block_id }} data-block-type="info" data-block-id="{{ block.id }}" class="{{ block_classes(fields) }}">
+	{% include 'views/partials/block/borders.twig' %}
+	<div class="info | bg-medium col-span-10 col-start-2 flex justify-center gap-4 rounded-2xl p-4 lg:col-span-22 lg:col-start-2">
+		<img class="info__icon w-5! shrink-0" src="{{ function('get_theme_file_uri', 'dist/img/info.svg') }}" alt="" aria-hidden="true"/>
+		{% if fields.info %}<div class="info__text">{{ fields.info }}</div>{% endif %}
+	</div>
+</section>
