@@ -48,6 +48,8 @@ class Panels extends BlockParent {
         slides.forEach((panel, i) => {
             this.tl.to(panel, { xPercent: 0, ease: "none", duration: 1 }, i);
         });
+
+        this.tl.to({}, { duration: 1 });
     }
 
     measure() {
