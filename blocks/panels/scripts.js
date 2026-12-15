@@ -18,6 +18,7 @@ class Panels extends BlockParent {
         this.panels = [...this.element.querySelectorAll("[data-panels-panel]")];
         const admin = document.body.classList.contains("wp-admin");
         if (this.panels.length < 2 || admin || this.reduced) return;
+        this.lastWidth = window.innerWidth;
         this.build();
     }
 
@@ -35,8 +36,10 @@ class Panels extends BlockParent {
             scrollTrigger: {
                 trigger: pin,
                 start: "center center",
-                end: "+=" + slides.length * 100 + "%",
+                end: () => "+=" + slides.length * window.innerHeight,
                 pin: pin,
+                pinType: "transform",
+                anticipatePin: 1,
                 scrub: true,
                 invalidateOnRefresh: true,
                 onRefresh: () => this.measure(),
@@ -49,6 +52,7 @@ class Panels extends BlockParent {
     }
 
     measure() {
+        this.element.style.setProperty("--pin-vh", window.innerHeight + "px");
         let max = 0;
         this.panels.forEach((p) => {
             const cs = getComputedStyle(p);
@@ -68,7 +72,15 @@ class Panels extends BlockParent {
         this.tl = null;
         this.element.classList.remove("is-pinned");
         this.element.style.removeProperty("--panel-h");
+        this.element.style.removeProperty("--pin-vh");
         if (this.panels) gsap.set(this.panels, { clearProps: "transform" });
+    }
+
+    resize() {
+        if (window.innerWidth === this.lastWidth) return;
+        this.lastWidth = window.innerWidth;
+        this.destroy();
+        this.init();
     }
 
     update() {

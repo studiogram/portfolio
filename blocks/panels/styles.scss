@@ -118,13 +118,11 @@
         padding-block: 0 !important;
 
         .panels__pin {
-            height: 100svh;
-            margin-block: 3rem;
+            height: var(--pin-vh, 100svh);
         }
 
         .panels__bg {
-            top: -3rem;
-            bottom: -3rem;
+            inset: 0;
         }
 
         .panels__stage {
@@ -140,14 +138,14 @@
             translate: 0 -50%;
             left: 8.333%;
             width: 83.333%;
-            height: min(var(--panel-h, 46rem), 82svh);
+            height: min(var(--panel-h, 46rem), calc(var(--pin-vh, 100svh) * 0.82));
             min-height: 0;
             margin: 0;
 
             @include lg {
                 left: 4.167%;
                 width: 91.667%;
-                height: min(70svh, 40rem);
+                height: min(calc(var(--pin-vh, 100svh) * 0.7), 40rem);
             }
         }
     }
