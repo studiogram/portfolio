@@ -38,7 +38,6 @@ class Panels extends BlockParent {
                 start: "center center",
                 end: () => "+=" + slides.length * window.innerHeight,
                 pin: pin,
-                pinType: "transform",
                 anticipatePin: 1,
                 scrub: true,
                 invalidateOnRefresh: true,
