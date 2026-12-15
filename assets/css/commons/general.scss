@@ -252,7 +252,7 @@ html.js .width-limit circle {
 
     main {
         min-height: 100dvh;
-        overflow: hidden;
+        overflow-x: clip;
     }
 
     // .content-grid--center {

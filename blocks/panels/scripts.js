@@ -22,6 +22,10 @@ class Panels extends BlockParent {
         this.build();
     }
 
+    vh() {
+        return Math.round(window.visualViewport?.height || window.innerHeight);
+    }
+
     build() {
         this.teardown();
         this.measure();
@@ -30,15 +34,11 @@ class Panels extends BlockParent {
         const slides = this.panels.slice(1);
         gsap.set(slides, { xPercent: 110 });
 
-        const pin = this.element.querySelector("[data-panels-pin]");
-
         this.tl = gsap.timeline({
             scrollTrigger: {
-                trigger: pin,
-                start: "center center",
-                end: () => "+=" + slides.length * window.innerHeight,
-                pin: pin,
-                anticipatePin: 1,
+                trigger: this.element,
+                start: "top top",
+                end: "bottom bottom",
                 scrub: true,
                 invalidateOnRefresh: true,
                 onRefresh: () => this.measure(),
@@ -51,7 +51,8 @@ class Panels extends BlockParent {
     }
 
     measure() {
-        this.element.style.setProperty("--pin-vh", window.innerHeight + "px");
+        this.element.style.setProperty("--pin-vh", this.vh() + "px");
+        this.element.style.setProperty("--panel-count", this.panels.length);
         let max = 0;
         this.panels.forEach((p) => {
             const cs = getComputedStyle(p);
@@ -72,6 +73,7 @@ class Panels extends BlockParent {
         this.element.classList.remove("is-pinned");
         this.element.style.removeProperty("--panel-h");
         this.element.style.removeProperty("--pin-vh");
+        this.element.style.removeProperty("--panel-count");
         if (this.panels) gsap.set(this.panels, { clearProps: "transform" });
     }
 

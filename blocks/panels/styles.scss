@@ -116,8 +116,11 @@
 
     &.is-pinned {
         padding-block: 0 !important;
+        height: calc(var(--panel-count, 3) * var(--pin-vh, 100svh));
 
         .panels__pin {
+            position: sticky;
+            top: 0;
             height: var(--pin-vh, 100svh);
         }
 
