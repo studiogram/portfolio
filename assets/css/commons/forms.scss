@@ -18,6 +18,10 @@
         margin: 0;
     }
 
+    .gfield--type-honeypot {
+        display: none;
+    }
+
     .gform_wrapper :is(input, textarea, select) {
         width: 100%;
         box-sizing: border-box;
