@@ -6,7 +6,7 @@
         "tailwind": "tailwindcss -i assets/css/tailwind.css -o assets/css/tailwind.build.css --minify",
         "tailwind:watch": "tailwindcss -i assets/css/tailwind.css -o assets/css/tailwind.build.css --minify --watch --poll",
         "clean": "rm -rf dist/js/chunks",
-        "dev": "npm run clean && concurrently \"npm run tailwind:watch\" \"CHOKIDAR_USEPOLLING=true vite build --watch\" \"browser-sync start --config bs-config.cjs\"",
+        "dev": "npm run clean && concurrently \"npm run tailwind:watch\" \"CHOKIDAR_USEPOLLING=true node scripts/dev-vite.mjs\" \"browser-sync start --config bs-config.cjs\"",
         "build": "npm run clean && npm run tailwind && vite build",
         "format:classes": "rustywind --write blocks views"
     },

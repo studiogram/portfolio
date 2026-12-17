@@ -16,6 +16,6 @@ Squelette d'un bloc `blocks/<slug>/` :
 
 Build → `dist/blocks/<slug>/{scripts.min.js,styles.min.css}`, enqueue via `block.json` **uniquement si le bloc est présent**, front **et** éditeur.
 
-Un nouveau `scripts.js` n'est pas bundlé avant redémarrage du watch — voir [workflow.md](workflow.md).
+Un nouveau `scripts.js` déclenche un redémarrage auto de Vite (`scripts/dev-vite.mjs`) — voir [workflow.md](workflow.md).
 
 Scaffolding automatisé : skill `/new-block` (`.claude/skills/new-block/SKILL.md`).
